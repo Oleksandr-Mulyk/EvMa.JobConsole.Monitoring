@@ -1,0 +1,96 @@
+{
+    "schemaVersion":  1,
+    "kind":  "library",
+    "name":  "EvMa.JobConsole.Monitoring",
+    "managedFiles":  [
+                         {
+                             "path":  ".ci/PendingTests.ps1",
+                             "sha256":  "4ac0e3f6b9be2554b37c383be0e5c63e0cb9a9e7f555f6061ef5c2a4ff5c7368"
+                         },
+                         {
+                             "path":  ".ci/Run-Checks.ps1",
+                             "sha256":  "d9f1445fae7a23abb7b1fdc23eb3b52971a10f35d0fa3347c851ac5dec739d1b"
+                         },
+                         {
+                             "path":  ".ci/ScopePolicy.ps1",
+                             "sha256":  "b2945ad5b031bd2dbad434b05bccfd30c0fbfc1be62150eb312774068612c380"
+                         },
+                         {
+                             "path":  ".ci/Test-PrScope.ps1",
+                             "sha256":  "58388a77863f9fa6e0adc8643a1aedcf6a7b2d2ed7c7bc4cf90789db7c47277f"
+                         },
+                         {
+                             "path":  ".editorconfig",
+                             "sha256":  "81ed741561d5abb32a7aa7481427d6a1223fcf527cfba156d49bc71c1e22c415"
+                         },
+                         {
+                             "path":  ".evma/roles/developer.md",
+                             "sha256":  "aebc1cf45b1596abb50681ed2495c9bcd1263c817a5c4d08d0a2f58e4679a2f9"
+                         },
+                         {
+                             "path":  ".evma/roles/documentation.md",
+                             "sha256":  "23b45f27fbc11016c77640ec8b8a345f1f752f856d489e8dba705eb6972ff032"
+                         },
+                         {
+                             "path":  ".evma/roles/reviewer.md",
+                             "sha256":  "2fac5d5ee7d6173c030aee1d8c28293dafe30d83a027d376cbde3108db45fee9"
+                         },
+                         {
+                             "path":  ".evma/roles/samples.md",
+                             "sha256":  "b7cfe315e5f00a3291ba6c191f5272ee0c8dc82488f45927c3f8af3e5ad2c8ab"
+                         },
+                         {
+                             "path":  ".evma/roles/scaffolding.md",
+                             "sha256":  "1ba80575e66e7063f92e07e6cb59fe3f1f1df50f123a2d661a69f3514aef190a"
+                         },
+                         {
+                             "path":  ".evma/roles/tester.md",
+                             "sha256":  "8acc62279e99cc3c468f8d8ae396d469590fef60e99ae4eb0c11260b3787922d"
+                         },
+                         {
+                             "path":  ".gitattributes",
+                             "sha256":  "9a5b3e8c93ebcd35a580f2c2cf3b51cad2f4e5c1514a6984f454f36b355dacd8"
+                         },
+                         {
+                             "path":  ".github/dependabot.yml",
+                             "sha256":  "647eb05f2159250a451bbbb26e0580b6c709c6a09d38a5543cba455b11258bce"
+                         },
+                         {
+                             "path":  ".github/ISSUE_TEMPLATE/task.md",
+                             "sha256":  "b9ac6f0dc021fa4384acf61eaa9aec2c6b2588df1302a6cf2868909e986f73bb"
+                         },
+                         {
+                             "path":  ".github/pull_request_template.md",
+                             "sha256":  "74876a0e0f21da97cdd64b269bf468330bf07ac26171213c8403b5f0a2a6be17"
+                         },
+                         {
+                             "path":  ".github/workflows/bootstrap.yml",
+                             "sha256":  "74bb1089cb34bbd164a97ebe2bb68307272b9ddca68efd64aff2a895a3a5300e"
+                         },
+                         {
+                             "path":  ".github/workflows/scope.yml",
+                             "sha256":  "dc0dd0a2dfb90c0894f73ded090ecd0c140f2c69f83d4ecdea9447ad15af3680"
+                         },
+                         {
+                             "path":  ".gitignore",
+                             "sha256":  "b7b26e180e7e9980380ec8602754da5fba6a62cb9ef7b8ec9cd563d31fc690ba"
+                         },
+                         {
+                             "path":  "AGENTS.md",
+                             "sha256":  "ab0a9d5976dbae9f7abb96e00f1c61aca73071566439baa54998c6985e5be101"
+                         },
+                         {
+                             "path":  "Directory.Build.props",
+                             "sha256":  "7a9e7e5ed2bfc58631b5b61d559c8fa4b5953898c5aec11120b94d6875f7d365"
+                         },
+                         {
+                             "path":  "Directory.Packages.props",
+                             "sha256":  "74b4338fd76a471f0c8bd329ca374e7e1b35cd145e622c6b19043de4385cf112"
+                         },
+                         {
+                             "path":  "global.json",
+                             "sha256":  "69d9658aa917dc1cdd909d0f192fdc3eb410c501c8ed1d28052db05e7ccd06e4"
+                         }
+                     ],
+    "profile":  "library"
+}

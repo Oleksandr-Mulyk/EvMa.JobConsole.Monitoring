@@ -1,0 +1,52 @@
+name: EvMa project checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evma-library-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: evma-build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+      - name: Restore, build, formatting, native xUnit gates
+        shell: pwsh
+        env:
+          TASK_BRANCH: ${{ github.head_ref }}
+        run: |
+          $issue = 0
+          if ($env:TASK_BRANCH) {
+            if ($env:TASK_BRANCH -cnotmatch '^task/([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$') {
+              throw 'Invalid task branch.'
+            }
+            $issue = [int]$Matches[1]
+          }
+          ./.ci/Run-Checks.ps1 -RequireIssue $issue
+      - name: Preserve native test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evma-test-results
+          path: artifacts/tests-*/*.xml
+          if-no-files-found: ignore
+          retention-days: 7
