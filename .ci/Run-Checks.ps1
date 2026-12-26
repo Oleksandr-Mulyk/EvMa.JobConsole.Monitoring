@@ -1,6 +1,8 @@
 #requires -Version 5.1
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess = $true)]
 param([int] $RequireIssue = 0, [switch] $Release, [switch] $NoRestore,
+    [ValidateSet('none', 'scaffolding', 'developer', 'tester', 'samples', 'documentation', 'infrastructure')]
+    [string] $TaskRole = 'none', [switch] $Offline,
     [string] $LibraryRoot = (Split-Path -LiteralPath $PSScriptRoot),
     [string] $PolicyScript = (Join-Path $PSScriptRoot 'PendingTests.ps1'))
 
@@ -11,8 +13,9 @@ if (Test-Path Variable:PSNativeCommandUseErrorActionPreference) {
     $PSNativeCommandUseErrorActionPreference = $false
 }
 . $PolicyScript
+. (Join-Path ([System.IO.Path]::GetDirectoryName($PolicyScript)) 'ScopePolicy.ps1')
 
-$root = [System.IO.Path]::GetFullPath($LibraryRoot)
+$root = [System.IO.Path]::GetFullPath($LibraryRoot).TrimEnd([char[]]@('\', '/'))
 $manifest = [System.IO.File]::ReadAllText((Join-Path $root '.evma/manifest.json')) | ConvertFrom-Json
 if ($manifest.kind -eq 'workspace' -or $manifest.kind -cnotmatch '^[a-z][a-z0-9-]*$' -or $manifest.name -cnotmatch '^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)*$') {
     throw 'Invalid independent project manifest.'
@@ -25,11 +28,65 @@ if ($profile -cnotin @('library', 'application')) { throw 'Invalid project profi
 $registry = Read-PendingRegistry (Join-Path $root '.ci/pending-tests.json')
 if ($Release -and $registry.Count -gt 0) { throw 'Release requires an empty pending registry.' }
 if ($RequireIssue -lt 0) { throw 'Invalid implementation Issue number.' }
+if ($TaskRole -ne 'none' -and $RequireIssue -lt 1) { throw 'A task role requires a positive Issue number.' }
+if ($Release -and $Offline) { throw 'Release requires online restore and NuGet audit.' }
+
+# Validate the actual managed bytes against the recorded baseline. No normalization, rewrite or bypass.
+# The installed wrapper is the trusted executable; the manifest must not be changed by a task agent.
+& git --no-optional-locks -C $root cat-file -e 'HEAD:.evma/manifest.json'
+if ($LASTEXITCODE -ne 0) { throw 'Managed configuration manifest is not tracked at HEAD.' }
+& git --no-optional-locks -C $root -c core.fsmonitor=false diff --quiet HEAD -- .evma/manifest.json
+if ($LASTEXITCODE -ne 0) { throw 'Managed configuration manifest differs from HEAD or cannot be verified.' }
+$seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+foreach ($record in $manifest.managedFiles) {
+    Assert-EvMaRelativePath $record.path
+    if (-not $seen.Add($record.path) -or $record.sha256 -cnotmatch '^[a-f0-9]{64}$') {
+        throw 'Invalid managed configuration manifest record.'
+    }
+    $file = [IO.Path]::GetFullPath((Join-Path $root $record.path))
+    $cursor = $file
+    while ($cursor -ine $root) {
+        if (-not (Test-Path -LiteralPath $cursor)) { throw "Missing managed configuration: $cursor" }
+        if (((Get-Item -LiteralPath $cursor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+            throw "Reparse point in managed configuration: $cursor"
+        }
+        $cursor = [IO.Path]::GetDirectoryName($cursor)
+    }
+    $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actual -cne $record.sha256) {
+        throw "Configuration hash mismatch: $($record.path); expected $($record.sha256); actual $actual"
+    }
+}
+if ($seen.Count -eq 0) { throw 'Empty managed configuration manifest.' }
+
+# A tracked, explicit pre-documentation marker is initialized only for new libraries.
+# Its absence is strict (including legacy libraries); documentation acceptance removes it.
+$pendingPath = Join-Path $root 'src/.evma-xml-documentation-pending.md'
+$pending = Test-Path -LiteralPath $pendingPath
+if ($pending) {
+    $item = Get-Item -LiteralPath $pendingPath -Force
+    if ($profile -cne 'library' -or $item.PSIsContainer -or
+        ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or
+        [IO.File]::ReadAllText($pendingPath).Trim() -cne 'XML documentation pending') {
+        throw 'Invalid XML documentation phase marker.'
+    }
+}
+$deferXml = -not $Release -and (
+    ($profile -ceq 'library' -and $pending -and $TaskRole -cin @('none','scaffolding','samples','infrastructure')) -or
+    ($profile -ceq 'application' -and $TaskRole -ceq 'scaffolding'))
+$formatArgs = @('format', "$name.slnx", '--no-restore', '--verify-no-changes')
+if ($deferXml) {
+    $formatArgs += @('--exclude-diagnostics', 'CS1591')
+}
+Write-Host "Canonical checks: Issue #$RequireIssue; role $TaskRole; offline $Offline; release $Release"
+Write-Host "Formatter: dotnet $($formatArgs -join ' ')"
+if (-not $PSCmdlet.ShouldProcess($root, 'Restore, build, format and execute native test gates')) { return }
+
 
 function Invoke-DotnetCheck {
     param([string[]] $Arguments)
     & dotnet @Arguments | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $Arguments" }
+    if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $Arguments (exit code $LASTEXITCODE)" }
 }
 
 # Enumerate only authored source; never count SDK-generated files or reparse-point directories.
@@ -48,11 +105,45 @@ function Get-AuthoredCSharp {
     }
 }
 
+$artifactRoot = Join-Path $root 'artifacts'
+$previous = @{}
+$settings = @{
+    ArtifactsPath = (Join-Path $artifactRoot 'checks')
+    UseArtifactsOutput = 'true'
+}
+if ($Offline) {
+    $packages = $env:NUGET_PACKAGES
+    if ([string]::IsNullOrWhiteSpace($packages)) { $packages = Join-Path $HOME '.nuget/packages' }
+    if (-not (Test-Path -LiteralPath $packages -PathType Container)) { throw 'Local NuGet package cache is missing.' }
+    $settings.NUGET_PACKAGES = $packages
+    $settings.DOTNET_CLI_HOME = (Join-Path $artifactRoot 'dotnet-home')
+    $settings.NUGET_HTTP_CACHE_PATH = (Join-Path $artifactRoot 'nuget-http')
+    $settings.NUGET_PLUGINS_CACHE_PATH = (Join-Path $artifactRoot 'nuget-plugins')
+    $settings.DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+    $settings.DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+    $settings.MSBUILDDISABLENODEREUSE = '1'
+    $settings.DOTNET_CLI_USE_MSBUILD_SERVER = '0'
+}
 Push-Location -LiteralPath $root
 try {
-    if (-not $NoRestore) { Invoke-DotnetCheck @('restore', "$name.slnx") }
-    Invoke-DotnetCheck @('build', "$name.slnx", '--no-restore', '-c', 'Release')
-    Invoke-DotnetCheck @('format', "$name.slnx", '--no-restore', '--verify-no-changes')
+    foreach ($key in $settings.Keys) {
+        $previous[$key] = [Environment]::GetEnvironmentVariable($key, 'Process')
+        [Environment]::SetEnvironmentVariable($key, $settings[$key], 'Process')
+    }
+    if (-not $NoRestore) {
+        $restoreArgs = @('restore', "$name.slnx")
+        if ($Offline) { $restoreArgs += @('--source', $packages) }
+        Invoke-DotnetCheck $restoreArgs
+    }
+    $buildArgs = @('build', "$name.slnx", '--no-restore', '-c', 'Release')
+    if ($profile -ceq 'library' -and -not $deferXml) {
+        $buildArgs += '-warnaserror:CS1591'
+    }
+    Invoke-DotnetCheck $buildArgs
+    Invoke-DotnetCheck $formatArgs
+    if ($TaskRole -ceq 'documentation' -and $pending) {
+        throw 'Final XML documentation task must remove src/.evma-xml-documentation-pending.md in its approved scope.'
+    }
     $folders = @('src', 'tests')
     if ($profile -eq 'library') { $folders += 'samples' }
     foreach ($folder in $folders) {
@@ -101,4 +192,9 @@ try {
     }
     Write-Host 'Project checks passed.'
 }
-finally { Pop-Location }
+finally {
+    foreach ($key in $previous.Keys) {
+        [Environment]::SetEnvironmentVariable($key, $previous[$key], 'Process')
+    }
+    Pop-Location
+}

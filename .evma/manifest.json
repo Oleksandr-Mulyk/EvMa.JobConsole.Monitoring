@@ -9,15 +9,15 @@
                          },
                          {
                              "path":  ".ci/Run-Checks.ps1",
-                             "sha256":  "d9f1445fae7a23abb7b1fdc23eb3b52971a10f35d0fa3347c851ac5dec739d1b"
+                             "sha256":  "c4b0d99233f39d27da69dad79b258f6d127b89a852c464cec6db73f3fb0e10ee"
                          },
                          {
                              "path":  ".ci/ScopePolicy.ps1",
-                             "sha256":  "b2945ad5b031bd2dbad434b05bccfd30c0fbfc1be62150eb312774068612c380"
+                             "sha256":  "08ceb86ac48ee4f61a6c8b7af454f9027e381e82f0b0ca4c67394f1707d5478e"
                          },
                          {
                              "path":  ".ci/Test-PrScope.ps1",
-                             "sha256":  "58388a77863f9fa6e0adc8643a1aedcf6a7b2d2ed7c7bc4cf90789db7c47277f"
+                             "sha256":  "9ecec832baa0fe99c713061c2d25cd8f4669050ced2efa79e5d377044a8d2e72"
                          },
                          {
                              "path":  ".editorconfig",
@@ -29,7 +29,7 @@
                          },
                          {
                              "path":  ".evma/roles/documentation.md",
-                             "sha256":  "23b45f27fbc11016c77640ec8b8a345f1f752f856d489e8dba705eb6972ff032"
+                             "sha256":  "bd34852631f4effd14a9c0ecd0220f885564422b1c5bc8a363fe18c19e6ca9c1"
                          },
                          {
                              "path":  ".evma/roles/reviewer.md",
@@ -41,7 +41,7 @@
                          },
                          {
                              "path":  ".evma/roles/scaffolding.md",
-                             "sha256":  "1ba80575e66e7063f92e07e6cb59fe3f1f1df50f123a2d661a69f3514aef190a"
+                             "sha256":  "6870db4f2e8c94d68d2b9b3f9cff2ea6af56504cb6d125b961be4a9b509e126a"
                          },
                          {
                              "path":  ".evma/roles/tester.md",
@@ -65,7 +65,7 @@
                          },
                          {
                              "path":  ".github/workflows/bootstrap.yml",
-                             "sha256":  "74bb1089cb34bbd164a97ebe2bb68307272b9ddca68efd64aff2a895a3a5300e"
+                             "sha256":  "53d7818467207fcd0e1dd7f368aac9eb8c1e79b77e6dad6c7624687e51c6356e"
                          },
                          {
                              "path":  ".github/workflows/scope.yml",
@@ -77,7 +77,7 @@
                          },
                          {
                              "path":  "AGENTS.md",
-                             "sha256":  "ab0a9d5976dbae9f7abb96e00f1c61aca73071566439baa54998c6985e5be101"
+                             "sha256":  "ff55fa6d8ac6fb82492d50f2dfbbef61db875f8f01ae6f2c251b3a9be85e6a9e"
                          },
                          {
                              "path":  "Directory.Build.props",
