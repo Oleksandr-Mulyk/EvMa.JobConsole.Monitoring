@@ -89,7 +89,7 @@ jobs:
           ./.ci/Run-Checks.ps1 -RequireIssue ([int]$env:TASK_ISSUE) -TaskRole $env:TASK_ROLE
       - name: Preserve native test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: evma-test-results
           path: artifacts/tests-*/*.xml
