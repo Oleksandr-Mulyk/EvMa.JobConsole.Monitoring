@@ -1,1 +1,736 @@
 #nullable enable
+EvMa.JobConsole.Monitoring.AttemptId
+EvMa.JobConsole.Monitoring.AttemptId.AttemptId() -> void
+EvMa.JobConsole.Monitoring.AttemptId.Value.get -> string!
+EvMa.JobConsole.Monitoring.AttemptId.Value.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Error.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationErrorDescription?>!
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Error.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Generation.get -> long
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Generation.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Id.get -> EvMa.JobConsole.Monitoring.AttemptId
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Id.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Message.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Message.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Progress.get -> System.Collections.Immutable.ImmutableDictionary<EvMa.JobConsole.Monitoring.ProgressIndicatorId, EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot!>!
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Progress.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot.State.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.AttemptState>!
+EvMa.JobConsole.Monitoring.AttemptSnapshot.State.init -> void
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Timing.get -> EvMa.JobConsole.Monitoring.TimingSnapshot!
+EvMa.JobConsole.Monitoring.AttemptSnapshot.Timing.init -> void
+EvMa.JobConsole.Monitoring.AttemptState
+EvMa.JobConsole.Monitoring.AttemptState.AttemptState() -> void
+EvMa.JobConsole.Monitoring.AttemptState.Value.get -> string!
+EvMa.JobConsole.Monitoring.AttemptState.Value.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate
+EvMa.JobConsole.Monitoring.AttemptUpdate.BeginNewAttempt.get -> bool
+EvMa.JobConsole.Monitoring.AttemptUpdate.BeginNewAttempt.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.Error.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationErrorDescription?>
+EvMa.JobConsole.Monitoring.AttemptUpdate.Error.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.Generation.get -> long?
+EvMa.JobConsole.Monitoring.AttemptUpdate.Generation.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.Id.get -> EvMa.JobConsole.Monitoring.AttemptId
+EvMa.JobConsole.Monitoring.AttemptUpdate.Id.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.Message.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.AttemptUpdate.Message.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.Progress.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressUpdate!>
+EvMa.JobConsole.Monitoring.AttemptUpdate.Progress.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.State.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.AttemptState>
+EvMa.JobConsole.Monitoring.AttemptUpdate.State.init -> void
+EvMa.JobConsole.Monitoring.AttemptUpdate.Timing.get -> EvMa.JobConsole.Monitoring.TimingUpdate?
+EvMa.JobConsole.Monitoring.AttemptUpdate.Timing.init -> void
+EvMa.JobConsole.Monitoring.CorrelationId
+EvMa.JobConsole.Monitoring.CorrelationId.CorrelationId() -> void
+EvMa.JobConsole.Monitoring.CorrelationId.Value.get -> string!
+EvMa.JobConsole.Monitoring.CorrelationId.Value.init -> void
+EvMa.JobConsole.Monitoring.DefaultEtaEstimationPolicy
+EvMa.JobConsole.Monitoring.DefaultEtaEstimationPolicy.DefaultEtaEstimationPolicy() -> void
+EvMa.JobConsole.Monitoring.DefaultNotificationPolicy
+EvMa.JobConsole.Monitoring.DefaultNotificationPolicy.DefaultNotificationPolicy() -> void
+EvMa.JobConsole.Monitoring.DefaultProgressRegressionPolicy
+EvMa.JobConsole.Monitoring.DefaultProgressRegressionPolicy.DefaultProgressRegressionPolicy(bool allowRegression = false) -> void
+EvMa.JobConsole.Monitoring.DefaultRateEstimationPolicy
+EvMa.JobConsole.Monitoring.DefaultRateEstimationPolicy.DefaultRateEstimationPolicy() -> void
+EvMa.JobConsole.Monitoring.DefaultRetentionPolicy
+EvMa.JobConsole.Monitoring.DefaultRetentionPolicy.DefaultRetentionPolicy() -> void
+EvMa.JobConsole.Monitoring.DefaultStateTransitionPolicy
+EvMa.JobConsole.Monitoring.DefaultStateTransitionPolicy.DefaultStateTransitionPolicy() -> void
+EvMa.JobConsole.Monitoring.ExternalOperationId
+EvMa.JobConsole.Monitoring.ExternalOperationId.ExternalOperationId() -> void
+EvMa.JobConsole.Monitoring.ExternalOperationId.SourceId.get -> EvMa.JobConsole.Monitoring.SourceId
+EvMa.JobConsole.Monitoring.ExternalOperationId.SourceId.init -> void
+EvMa.JobConsole.Monitoring.ExternalOperationId.Value.get -> string!
+EvMa.JobConsole.Monitoring.ExternalOperationId.Value.init -> void
+EvMa.JobConsole.Monitoring.IEtaEstimationPolicy
+EvMa.JobConsole.Monitoring.IEtaEstimationPolicy.EstimateRemaining(EvMa.JobConsole.Monitoring.ProgressValue! progress, double? ratePerSecond) -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.IMonitoringProgress<T>
+EvMa.JobConsole.Monitoring.IMonitoringRegistry
+EvMa.JobConsole.Monitoring.IMonitoringSource
+EvMa.JobConsole.Monitoring.IMonitoringSource.Id.get -> EvMa.JobConsole.Monitoring.SourceId
+EvMa.JobConsole.Monitoring.IMonitoringSource.ReadCurrentAsync(EvMa.JobConsole.Monitoring.OperationReference operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<EvMa.JobConsole.Monitoring.OperationUpdate!>
+EvMa.JobConsole.Monitoring.IMonitoringSources
+EvMa.JobConsole.Monitoring.IMonitoringSubscription
+EvMa.JobConsole.Monitoring.IMonitoringSubscription.Generation.get -> long
+EvMa.JobConsole.Monitoring.IMonitoringSubscription.InitialSnapshot.get -> EvMa.JobConsole.Monitoring.RegistrySnapshot?
+EvMa.JobConsole.Monitoring.IMonitoringSubscription.ReadAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<EvMa.JobConsole.Monitoring.MonitoringBatch!>!
+EvMa.JobConsole.Monitoring.IMonitoringSubscription.ResynchronizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<EvMa.JobConsole.Monitoring.RegistrySnapshot!>
+EvMa.JobConsole.Monitoring.IMonitoringSubscriptions
+EvMa.JobConsole.Monitoring.IMonitoringSubscriptions.Subscribe(EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions! options) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.IMonitoringSubscription!>!
+EvMa.JobConsole.Monitoring.INotificationPolicy
+EvMa.JobConsole.Monitoring.INotificationPolicy.GetDelay(EvMa.JobConsole.Monitoring.MonitoringBatch! batch, System.TimeSpan minimumInterval, System.TimeSpan? elapsedSinceLastDelivery) -> System.TimeSpan
+EvMa.JobConsole.Monitoring.IObservationAuthority
+EvMa.JobConsole.Monitoring.IObservationAuthority.SetAuthorities(EvMa.JobConsole.Monitoring.OperationReference operation, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.SourceAuthority!> authorities) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+EvMa.JobConsole.Monitoring.IObservationSynchronization
+EvMa.JobConsole.Monitoring.IObservationSynchronization.ResynchronizeAsync(EvMa.JobConsole.Monitoring.OperationReference operation, EvMa.JobConsole.Monitoring.IMonitoringSource! source, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!>
+EvMa.JobConsole.Monitoring.IObservationSynchronization.SetObservationLost(EvMa.JobConsole.Monitoring.OperationId operationId, EvMa.JobConsole.Monitoring.SourceUpdateContext! context) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+EvMa.JobConsole.Monitoring.IOperationReader
+EvMa.JobConsole.Monitoring.IOperationReader.CaptureSnapshot() -> EvMa.JobConsole.Monitoring.RegistrySnapshot!
+EvMa.JobConsole.Monitoring.IOperationReader.Find(EvMa.JobConsole.Monitoring.ExternalOperationId externalId) -> EvMa.JobConsole.Monitoring.OperationSnapshot?
+EvMa.JobConsole.Monitoring.IOperationReader.Find(EvMa.JobConsole.Monitoring.OperationId operationId) -> EvMa.JobConsole.Monitoring.OperationSnapshot?
+EvMa.JobConsole.Monitoring.IOperationReader.Query(EvMa.JobConsole.Monitoring.OperationQuery! query) -> EvMa.JobConsole.Monitoring.OperationQueryResult!
+EvMa.JobConsole.Monitoring.IOperationRegistration
+EvMa.JobConsole.Monitoring.IOperationRegistration.Register(EvMa.JobConsole.Monitoring.OperationRegistration! registration) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+EvMa.JobConsole.Monitoring.IOperationRegistration.Unregister(EvMa.JobConsole.Monitoring.OperationReference operation) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+EvMa.JobConsole.Monitoring.IOperationUpdates
+EvMa.JobConsole.Monitoring.IOperationUpdates.Update(EvMa.JobConsole.Monitoring.OperationId operationId, EvMa.JobConsole.Monitoring.OperationUpdate! update) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+EvMa.JobConsole.Monitoring.IProgressAggregationPolicy
+EvMa.JobConsole.Monitoring.IProgressAggregationPolicy.Aggregate(EvMa.JobConsole.Monitoring.ProgressAddress! target, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.WeightedProgress!> members) -> EvMa.JobConsole.Monitoring.ProgressValue!
+EvMa.JobConsole.Monitoring.IProgressRegressionPolicy
+EvMa.JobConsole.Monitoring.IProgressRegressionPolicy.CanRegress(EvMa.JobConsole.Monitoring.ProgressAddress! address, EvMa.JobConsole.Monitoring.ProgressValue! previous, EvMa.JobConsole.Monitoring.ProgressValue! next) -> bool
+EvMa.JobConsole.Monitoring.IRateEstimationPolicy
+EvMa.JobConsole.Monitoring.IRateEstimationPolicy.EstimateRate(System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressSample!> samples) -> double?
+EvMa.JobConsole.Monitoring.IRetentionPolicy
+EvMa.JobConsole.Monitoring.IRetentionPolicy.CanRemove(EvMa.JobConsole.Monitoring.OperationSnapshot! operation, System.DateTimeOffset now, System.TimeSpan? retentionPeriod, bool capacityPressure) -> bool
+EvMa.JobConsole.Monitoring.ISourceRegistration
+EvMa.JobConsole.Monitoring.ISourceRegistration.RegisterSource(EvMa.JobConsole.Monitoring.SourceRegistration! registration) -> EvMa.JobConsole.Monitoring.MonitoringResult<System.Guid>!
+EvMa.JobConsole.Monitoring.ISourceRegistration.UnregisterSource(EvMa.JobConsole.Monitoring.SourceId sourceId, System.Guid sourceEpoch) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+EvMa.JobConsole.Monitoring.IStateTransitionPolicy
+EvMa.JobConsole.Monitoring.IStateTransitionPolicy.CanTransition(EvMa.JobConsole.Monitoring.OperationSnapshot! operation, EvMa.JobConsole.Monitoring.AttemptState? previous, EvMa.JobConsole.Monitoring.AttemptState next) -> bool
+EvMa.JobConsole.Monitoring.IStateTransitionPolicy.CanTransition(EvMa.JobConsole.Monitoring.OperationSnapshot! operation, EvMa.JobConsole.Monitoring.OperationState? previous, EvMa.JobConsole.Monitoring.OperationState next) -> bool
+EvMa.JobConsole.Monitoring.IStateTransitionPolicy.IsTerminal(EvMa.JobConsole.Monitoring.AttemptState state) -> bool
+EvMa.JobConsole.Monitoring.IStateTransitionPolicy.IsTerminal(EvMa.JobConsole.Monitoring.OperationState state) -> bool
+EvMa.JobConsole.Monitoring.MetadataValue
+EvMa.JobConsole.Monitoring.MetadataValue.Decode<T>(System.Func<System.Collections.Immutable.ImmutableArray<byte>, T>! decode) -> T
+EvMa.JobConsole.Monitoring.MetadataValue.Format.get -> string!
+EvMa.JobConsole.Monitoring.MetadataValue.Format.init -> void
+EvMa.JobConsole.Monitoring.MetadataValue.Payload.get -> System.Collections.Immutable.ImmutableArray<byte>
+EvMa.JobConsole.Monitoring.MetadataValue.Payload.init -> void
+EvMa.JobConsole.Monitoring.MetadataValue.TypeName.get -> string!
+EvMa.JobConsole.Monitoring.MetadataValue.TypeName.init -> void
+EvMa.JobConsole.Monitoring.MonitoringBatch
+EvMa.JobConsole.Monitoring.MonitoringBatch.Changes.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.MonitoringChange!>
+EvMa.JobConsole.Monitoring.MonitoringBatch.Changes.init -> void
+EvMa.JobConsole.Monitoring.MonitoringBatch.Generation.get -> long
+EvMa.JobConsole.Monitoring.MonitoringBatch.Generation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringBatch.Kind.get -> EvMa.JobConsole.Monitoring.MonitoringBatchKind
+EvMa.JobConsole.Monitoring.MonitoringBatch.Kind.init -> void
+EvMa.JobConsole.Monitoring.MonitoringBatch.Reason.get -> string?
+EvMa.JobConsole.Monitoring.MonitoringBatch.Reason.init -> void
+EvMa.JobConsole.Monitoring.MonitoringBatch.RegistryRevision.get -> long
+EvMa.JobConsole.Monitoring.MonitoringBatch.RegistryRevision.init -> void
+EvMa.JobConsole.Monitoring.MonitoringBatchKind
+EvMa.JobConsole.Monitoring.MonitoringBatchKind.Changes = 0 -> EvMa.JobConsole.Monitoring.MonitoringBatchKind
+EvMa.JobConsole.Monitoring.MonitoringBatchKind.ResynchronizationRequired = 1 -> EvMa.JobConsole.Monitoring.MonitoringBatchKind
+EvMa.JobConsole.Monitoring.MonitoringBatchKind.Terminated = 2 -> EvMa.JobConsole.Monitoring.MonitoringBatchKind
+EvMa.JobConsole.Monitoring.MonitoringChange
+EvMa.JobConsole.Monitoring.MonitoringChange.Kind.get -> EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringChange.Kind.init -> void
+EvMa.JobConsole.Monitoring.MonitoringChange.Operation.get -> EvMa.JobConsole.Monitoring.OperationReference
+EvMa.JobConsole.Monitoring.MonitoringChange.Operation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringChange.Snapshot.get -> EvMa.JobConsole.Monitoring.OperationSnapshot?
+EvMa.JobConsole.Monitoring.MonitoringChange.Snapshot.init -> void
+EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringChangeKind.Added = 0 -> EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringChangeKind.Entered = 3 -> EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringChangeKind.Exited = 4 -> EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringChangeKind.Removed = 2 -> EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringChangeKind.Updated = 1 -> EvMa.JobConsole.Monitoring.MonitoringChangeKind
+EvMa.JobConsole.Monitoring.MonitoringDeliveryMode
+EvMa.JobConsole.Monitoring.MonitoringDeliveryMode.Changes = 0 -> EvMa.JobConsole.Monitoring.MonitoringDeliveryMode
+EvMa.JobConsole.Monitoring.MonitoringDeliveryMode.Notifications = 1 -> EvMa.JobConsole.Monitoring.MonitoringDeliveryMode
+EvMa.JobConsole.Monitoring.MonitoringError
+EvMa.JobConsole.Monitoring.MonitoringError.Code.get -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringError.Code.init -> void
+EvMa.JobConsole.Monitoring.MonitoringError.Message.get -> string!
+EvMa.JobConsole.Monitoring.MonitoringError.Message.init -> void
+EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.AlreadyRegistered = 0 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.CapacityExceeded = 10 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.ConcurrentChange = 13 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.ConflictingUpdate = 5 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.ExternalIdConflict = 12 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.InvalidAggregation = 9 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.InvalidAttempt = 11 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.InvalidHierarchy = 8 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.InvalidTransition = 6 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.InvalidUpdate = 14 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.NotFound = 1 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.ProgressRegression = 7 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.RevisionExhausted = 16 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.StaleUpdate = 4 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.SubscriptionLimitExceeded = 15 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.UnauthorizedSource = 3 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringErrorCode.UnknownSource = 2 -> EvMa.JobConsole.Monitoring.MonitoringErrorCode
+EvMa.JobConsole.Monitoring.MonitoringOptions
+EvMa.JobConsole.Monitoring.MonitoringOptions.CompletedOperationRetention.get -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.MonitoringOptions.CompletedOperationRetention.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.DeduplicationCapacityPerSourceOperation.get -> int
+EvMa.JobConsole.Monitoring.MonitoringOptions.DeduplicationCapacityPerSourceOperation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.DefaultStaleAfter.get -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.MonitoringOptions.DefaultStaleAfter.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaintenanceInterval.get -> System.TimeSpan
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaintenanceInterval.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumCollectionEntriesPerOperation.get -> int?
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumCollectionEntriesPerOperation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumOperations.get -> int?
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumOperations.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumPayloadBytesPerOperation.get -> long?
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumPayloadBytesPerOperation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumSources.get -> int?
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumSources.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumSubscriptions.get -> int?
+EvMa.JobConsole.Monitoring.MonitoringOptions.MaximumSubscriptions.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.MinimumNotificationInterval.get -> System.TimeSpan
+EvMa.JobConsole.Monitoring.MonitoringOptions.MinimumNotificationInterval.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.RateSampleCapacity.get -> int
+EvMa.JobConsole.Monitoring.MonitoringOptions.RateSampleCapacity.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOptions.SubscriptionBufferCapacity.get -> int
+EvMa.JobConsole.Monitoring.MonitoringOptions.SubscriptionBufferCapacity.init -> void
+EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy
+EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy.DropNewest = 2 -> EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy
+EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy.DropOldest = 1 -> EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy
+EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy.RequireResynchronization = 0 -> EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy
+EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy.TerminateSubscription = 3 -> EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy
+EvMa.JobConsole.Monitoring.MonitoringPolicies
+EvMa.JobConsole.Monitoring.MonitoringPolicies.EtaEstimation.get -> EvMa.JobConsole.Monitoring.IEtaEstimationPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.EtaEstimation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringPolicies.Notifications.get -> EvMa.JobConsole.Monitoring.INotificationPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.Notifications.init -> void
+EvMa.JobConsole.Monitoring.MonitoringPolicies.ProgressAggregation.get -> EvMa.JobConsole.Monitoring.IProgressAggregationPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.ProgressAggregation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringPolicies.ProgressRegression.get -> EvMa.JobConsole.Monitoring.IProgressRegressionPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.ProgressRegression.init -> void
+EvMa.JobConsole.Monitoring.MonitoringPolicies.RateEstimation.get -> EvMa.JobConsole.Monitoring.IRateEstimationPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.RateEstimation.init -> void
+EvMa.JobConsole.Monitoring.MonitoringPolicies.Retention.get -> EvMa.JobConsole.Monitoring.IRetentionPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.Retention.init -> void
+EvMa.JobConsole.Monitoring.MonitoringPolicies.StateTransitions.get -> EvMa.JobConsole.Monitoring.IStateTransitionPolicy?
+EvMa.JobConsole.Monitoring.MonitoringPolicies.StateTransitions.init -> void
+EvMa.JobConsole.Monitoring.MonitoringProgressAddressExtensions
+EvMa.JobConsole.Monitoring.MonitoringProgressExtensions
+EvMa.JobConsole.Monitoring.MonitoringQueryExtensions
+EvMa.JobConsole.Monitoring.MonitoringReaderExtensions
+EvMa.JobConsole.Monitoring.MonitoringRegistrationExtensions
+EvMa.JobConsole.Monitoring.MonitoringRegistry
+EvMa.JobConsole.Monitoring.MonitoringRegistry.CaptureSnapshot() -> EvMa.JobConsole.Monitoring.RegistrySnapshot!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.DisposeAsync() -> System.Threading.Tasks.ValueTask
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Find(EvMa.JobConsole.Monitoring.ExternalOperationId externalId) -> EvMa.JobConsole.Monitoring.OperationSnapshot?
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Find(EvMa.JobConsole.Monitoring.OperationId operationId) -> EvMa.JobConsole.Monitoring.OperationSnapshot?
+EvMa.JobConsole.Monitoring.MonitoringRegistry.MonitoringRegistry(EvMa.JobConsole.Monitoring.MonitoringOptions? options = null, EvMa.JobConsole.Monitoring.MonitoringPolicies? policies = null, System.TimeProvider? timeProvider = null, Microsoft.Extensions.Logging.ILogger<EvMa.JobConsole.Monitoring.MonitoringRegistry!>? logger = null) -> void
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Query(EvMa.JobConsole.Monitoring.OperationQuery! query) -> EvMa.JobConsole.Monitoring.OperationQueryResult!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Register(EvMa.JobConsole.Monitoring.OperationRegistration! registration) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.RegisterSource(EvMa.JobConsole.Monitoring.SourceRegistration! registration) -> EvMa.JobConsole.Monitoring.MonitoringResult<System.Guid>!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.ResynchronizeAsync(EvMa.JobConsole.Monitoring.OperationReference operation, EvMa.JobConsole.Monitoring.IMonitoringSource! source, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!>
+EvMa.JobConsole.Monitoring.MonitoringRegistry.SetAuthorities(EvMa.JobConsole.Monitoring.OperationReference operation, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.SourceAuthority!> authorities) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.SetObservationLost(EvMa.JobConsole.Monitoring.OperationId operationId, EvMa.JobConsole.Monitoring.SourceUpdateContext! context) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Subscribe(EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions! options) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.IMonitoringSubscription!>!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Unregister(EvMa.JobConsole.Monitoring.OperationReference operation) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.UnregisterSource(EvMa.JobConsole.Monitoring.SourceId sourceId, System.Guid sourceEpoch) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+EvMa.JobConsole.Monitoring.MonitoringRegistry.Update(EvMa.JobConsole.Monitoring.OperationId operationId, EvMa.JobConsole.Monitoring.OperationUpdate! update) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+EvMa.JobConsole.Monitoring.MonitoringResult
+EvMa.JobConsole.Monitoring.MonitoringResult.Error.get -> EvMa.JobConsole.Monitoring.MonitoringError?
+EvMa.JobConsole.Monitoring.MonitoringResult.HasChanged.get -> bool
+EvMa.JobConsole.Monitoring.MonitoringResult.IsSuccess.get -> bool
+EvMa.JobConsole.Monitoring.MonitoringResult<T>
+EvMa.JobConsole.Monitoring.MonitoringResult<T>.Error.get -> EvMa.JobConsole.Monitoring.MonitoringError?
+EvMa.JobConsole.Monitoring.MonitoringResult<T>.HasChanged.get -> bool
+EvMa.JobConsole.Monitoring.MonitoringResult<T>.IsSuccess.get -> bool
+EvMa.JobConsole.Monitoring.MonitoringResult<T>.TryGetValue(out T value) -> bool
+EvMa.JobConsole.Monitoring.MonitoringResult<T>.Value.get -> T?
+EvMa.JobConsole.Monitoring.MonitoringServiceCollectionExtensions
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionExtensions
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.BufferCapacity.get -> int?
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.BufferCapacity.init -> void
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.DeliveryMode.get -> EvMa.JobConsole.Monitoring.MonitoringDeliveryMode
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.DeliveryMode.init -> void
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.Filter.get -> System.Func<EvMa.JobConsole.Monitoring.OperationSnapshot!, bool>?
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.Filter.init -> void
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.IncludeInitialSnapshot.get -> bool
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.IncludeInitialSnapshot.init -> void
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.MinimumNotificationInterval.get -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.MinimumNotificationInterval.init -> void
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.OverflowPolicy.get -> EvMa.JobConsole.Monitoring.MonitoringOverflowPolicy
+EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions.OverflowPolicy.init -> void
+EvMa.JobConsole.Monitoring.MonitoringTaskExtensions
+EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Aggregation = 14 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Attempts = 12 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Categories = 6 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Description = 3 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Error = 9 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Groups = 7 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Hierarchy = 10 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Identity = 0 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Message = 4 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Metadata = 5 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Progress = 13 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Result = 8 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Stages = 11 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.State = 1 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationAspect.Timing = 2 -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationConfirmation
+EvMa.JobConsole.Monitoring.ObservationConfirmation.AttemptGeneration.get -> long?
+EvMa.JobConsole.Monitoring.ObservationConfirmation.AttemptGeneration.init -> void
+EvMa.JobConsole.Monitoring.ObservationConfirmation.IndicatorGeneration.get -> long?
+EvMa.JobConsole.Monitoring.ObservationConfirmation.IndicatorGeneration.init -> void
+EvMa.JobConsole.Monitoring.ObservationConfirmation.Scope.get -> EvMa.JobConsole.Monitoring.ObservationScope!
+EvMa.JobConsole.Monitoring.ObservationConfirmation.Scope.init -> void
+EvMa.JobConsole.Monitoring.ObservationConfirmation.StageGeneration.get -> long?
+EvMa.JobConsole.Monitoring.ObservationConfirmation.StageGeneration.init -> void
+EvMa.JobConsole.Monitoring.ObservationInfo
+EvMa.JobConsole.Monitoring.ObservationInfo.ConfirmedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Monitoring.ObservationInfo.ConfirmedAt.init -> void
+EvMa.JobConsole.Monitoring.ObservationInfo.ObservedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Monitoring.ObservationInfo.ObservedAt.init -> void
+EvMa.JobConsole.Monitoring.ObservationInfo.ReceivedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Monitoring.ObservationInfo.ReceivedAt.init -> void
+EvMa.JobConsole.Monitoring.ObservationInfo.SourceId.get -> EvMa.JobConsole.Monitoring.SourceId?
+EvMa.JobConsole.Monitoring.ObservationInfo.SourceId.init -> void
+EvMa.JobConsole.Monitoring.ObservationInfo.Status.get -> EvMa.JobConsole.Monitoring.ObservationStatus
+EvMa.JobConsole.Monitoring.ObservationInfo.Status.init -> void
+EvMa.JobConsole.Monitoring.ObservationScope
+EvMa.JobConsole.Monitoring.ObservationScope.Aspect.get -> EvMa.JobConsole.Monitoring.ObservationAspect
+EvMa.JobConsole.Monitoring.ObservationScope.Aspect.init -> void
+EvMa.JobConsole.Monitoring.ObservationScope.AttemptId.get -> EvMa.JobConsole.Monitoring.AttemptId?
+EvMa.JobConsole.Monitoring.ObservationScope.AttemptId.init -> void
+EvMa.JobConsole.Monitoring.ObservationScope.IndicatorId.get -> EvMa.JobConsole.Monitoring.ProgressIndicatorId?
+EvMa.JobConsole.Monitoring.ObservationScope.IndicatorId.init -> void
+EvMa.JobConsole.Monitoring.ObservationScope.Key.get -> string?
+EvMa.JobConsole.Monitoring.ObservationScope.Key.init -> void
+EvMa.JobConsole.Monitoring.ObservationScope.StageId.get -> EvMa.JobConsole.Monitoring.StageId?
+EvMa.JobConsole.Monitoring.ObservationScope.StageId.init -> void
+EvMa.JobConsole.Monitoring.ObservationStatus
+EvMa.JobConsole.Monitoring.ObservationStatus.Confirmed = 1 -> EvMa.JobConsole.Monitoring.ObservationStatus
+EvMa.JobConsole.Monitoring.ObservationStatus.ObservationLost = 3 -> EvMa.JobConsole.Monitoring.ObservationStatus
+EvMa.JobConsole.Monitoring.ObservationStatus.Stale = 2 -> EvMa.JobConsole.Monitoring.ObservationStatus
+EvMa.JobConsole.Monitoring.ObservationStatus.Unknown = 0 -> EvMa.JobConsole.Monitoring.ObservationStatus
+EvMa.JobConsole.Monitoring.ObservedValue<T>
+EvMa.JobConsole.Monitoring.ObservedValue<T>.HasValue.get -> bool
+EvMa.JobConsole.Monitoring.ObservedValue<T>.Observation.get -> EvMa.JobConsole.Monitoring.ObservationInfo!
+EvMa.JobConsole.Monitoring.ObservedValue<T>.TryGetValue(out T value) -> bool
+EvMa.JobConsole.Monitoring.ObservedValue<T>.Value.get -> T?
+EvMa.JobConsole.Monitoring.OperationErrorDescription
+EvMa.JobConsole.Monitoring.OperationErrorDescription.Code.get -> string?
+EvMa.JobConsole.Monitoring.OperationErrorDescription.Code.init -> void
+EvMa.JobConsole.Monitoring.OperationErrorDescription.Message.get -> string?
+EvMa.JobConsole.Monitoring.OperationErrorDescription.Message.init -> void
+EvMa.JobConsole.Monitoring.OperationId
+EvMa.JobConsole.Monitoring.OperationId.OperationId() -> void
+EvMa.JobConsole.Monitoring.OperationId.Value.get -> string!
+EvMa.JobConsole.Monitoring.OperationId.Value.init -> void
+EvMa.JobConsole.Monitoring.OperationQuery
+EvMa.JobConsole.Monitoring.OperationQuery.Comparer.get -> System.Collections.Generic.IComparer<EvMa.JobConsole.Monitoring.OperationSnapshot!>?
+EvMa.JobConsole.Monitoring.OperationQuery.Comparer.init -> void
+EvMa.JobConsole.Monitoring.OperationQuery.Filter.get -> System.Func<EvMa.JobConsole.Monitoring.OperationSnapshot!, bool>?
+EvMa.JobConsole.Monitoring.OperationQuery.Filter.init -> void
+EvMa.JobConsole.Monitoring.OperationQuery.Limit.get -> int?
+EvMa.JobConsole.Monitoring.OperationQuery.Limit.init -> void
+EvMa.JobConsole.Monitoring.OperationQuery.Offset.get -> int
+EvMa.JobConsole.Monitoring.OperationQuery.Offset.init -> void
+EvMa.JobConsole.Monitoring.OperationQueryResult
+EvMa.JobConsole.Monitoring.OperationQueryResult.Operations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.OperationSnapshot!>
+EvMa.JobConsole.Monitoring.OperationQueryResult.Operations.init -> void
+EvMa.JobConsole.Monitoring.OperationQueryResult.RegistryRevision.get -> long
+EvMa.JobConsole.Monitoring.OperationQueryResult.RegistryRevision.init -> void
+EvMa.JobConsole.Monitoring.OperationQueryResult.TotalCount.get -> int
+EvMa.JobConsole.Monitoring.OperationQueryResult.TotalCount.init -> void
+EvMa.JobConsole.Monitoring.OperationReference
+EvMa.JobConsole.Monitoring.OperationReference.Id.get -> EvMa.JobConsole.Monitoring.OperationId
+EvMa.JobConsole.Monitoring.OperationReference.Id.init -> void
+EvMa.JobConsole.Monitoring.OperationReference.OperationReference() -> void
+EvMa.JobConsole.Monitoring.OperationReference.RegistrationToken.get -> System.Guid
+EvMa.JobConsole.Monitoring.OperationReference.RegistrationToken.init -> void
+EvMa.JobConsole.Monitoring.OperationRegistration
+EvMa.JobConsole.Monitoring.OperationRegistration.Authorities.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.SourceAuthority!>
+EvMa.JobConsole.Monitoring.OperationRegistration.Authorities.init -> void
+EvMa.JobConsole.Monitoring.OperationRegistration.Id.get -> EvMa.JobConsole.Monitoring.OperationId
+EvMa.JobConsole.Monitoring.OperationRegistration.Id.init -> void
+EvMa.JobConsole.Monitoring.OperationRegistration.InitialUpdate.get -> EvMa.JobConsole.Monitoring.OperationUpdate!
+EvMa.JobConsole.Monitoring.OperationRegistration.InitialUpdate.init -> void
+EvMa.JobConsole.Monitoring.OperationResultDescription
+EvMa.JobConsole.Monitoring.OperationResultDescription.ExternalReference.get -> string?
+EvMa.JobConsole.Monitoring.OperationResultDescription.ExternalReference.init -> void
+EvMa.JobConsole.Monitoring.OperationResultDescription.Message.get -> string?
+EvMa.JobConsole.Monitoring.OperationResultDescription.Message.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot
+EvMa.JobConsole.Monitoring.OperationSnapshot.Aggregations.get -> System.Collections.Immutable.ImmutableDictionary<EvMa.JobConsole.Monitoring.ProgressIndicatorId, EvMa.JobConsole.Monitoring.ProgressAggregationDefinition!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Aggregations.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Monitoring.OperationSnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Categories.get -> EvMa.JobConsole.Monitoring.ObservedValue<System.Collections.Immutable.ImmutableHashSet<string!>!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Categories.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Children.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.OperationReference>
+EvMa.JobConsole.Monitoring.OperationSnapshot.Children.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.CorrelationIds.get -> EvMa.JobConsole.Monitoring.ObservedValue<System.Collections.Immutable.ImmutableHashSet<EvMa.JobConsole.Monitoring.CorrelationId>!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.CorrelationIds.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.CurrentAttempt.get -> EvMa.JobConsole.Monitoring.AttemptSnapshot?
+EvMa.JobConsole.Monitoring.OperationSnapshot.CurrentAttempt.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.CurrentAttemptId.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.AttemptId?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.CurrentAttemptId.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.CurrentStageId.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.StageId?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.CurrentStageId.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.DefinitionVersion.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.DefinitionVersion.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Description.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Description.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Error.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationErrorDescription?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Error.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.ExternalIds.get -> EvMa.JobConsole.Monitoring.ObservedValue<System.Collections.Immutable.ImmutableHashSet<EvMa.JobConsole.Monitoring.ExternalOperationId>!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.ExternalIds.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Groups.get -> EvMa.JobConsole.Monitoring.ObservedValue<System.Collections.Immutable.ImmutableHashSet<string!>!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Groups.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Id.get -> EvMa.JobConsole.Monitoring.OperationId
+EvMa.JobConsole.Monitoring.OperationSnapshot.Id.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.IsLastKnownStateTerminal.get -> bool
+EvMa.JobConsole.Monitoring.OperationSnapshot.IsLastKnownStateTerminal.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Message.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Message.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Metadata.get -> System.Collections.Immutable.ImmutableDictionary<string!, EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.MetadataValue?>!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Metadata.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Name.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Name.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.OperationType.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.OperationType.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Parent.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationReference?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Parent.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.PreviousOperationId.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationId?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.PreviousOperationId.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Progress.get -> System.Collections.Immutable.ImmutableDictionary<EvMa.JobConsole.Monitoring.ProgressIndicatorId, EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Progress.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Reference.get -> EvMa.JobConsole.Monitoring.OperationReference
+EvMa.JobConsole.Monitoring.OperationSnapshot.RegisteredAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Monitoring.OperationSnapshot.RegisteredAt.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.RegistrationToken.get -> System.Guid
+EvMa.JobConsole.Monitoring.OperationSnapshot.RegistrationToken.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Result.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationResultDescription?>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Result.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Revision.get -> long
+EvMa.JobConsole.Monitoring.OperationSnapshot.Revision.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Stages.get -> System.Collections.Immutable.ImmutableDictionary<EvMa.JobConsole.Monitoring.StageId, EvMa.JobConsole.Monitoring.StageSnapshot!>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Stages.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.State.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationState>!
+EvMa.JobConsole.Monitoring.OperationSnapshot.State.init -> void
+EvMa.JobConsole.Monitoring.OperationSnapshot.Timing.get -> EvMa.JobConsole.Monitoring.TimingSnapshot!
+EvMa.JobConsole.Monitoring.OperationSnapshot.Timing.init -> void
+EvMa.JobConsole.Monitoring.OperationState
+EvMa.JobConsole.Monitoring.OperationState.OperationState() -> void
+EvMa.JobConsole.Monitoring.OperationState.Value.get -> string!
+EvMa.JobConsole.Monitoring.OperationState.Value.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate
+EvMa.JobConsole.Monitoring.OperationUpdate.Aggregations.get -> System.Collections.Immutable.ImmutableDictionary<EvMa.JobConsole.Monitoring.ProgressIndicatorId, EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.ProgressAggregationDefinition!>>?
+EvMa.JobConsole.Monitoring.OperationUpdate.Aggregations.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Attempt.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.AttemptUpdate!>
+EvMa.JobConsole.Monitoring.OperationUpdate.Attempt.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Categories.get -> EvMa.JobConsole.Monitoring.ValueUpdate<System.Collections.Immutable.ImmutableHashSet<string!>!>
+EvMa.JobConsole.Monitoring.OperationUpdate.Categories.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Context.get -> EvMa.JobConsole.Monitoring.SourceUpdateContext!
+EvMa.JobConsole.Monitoring.OperationUpdate.Context.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.CorrelationIds.get -> EvMa.JobConsole.Monitoring.ValueUpdate<System.Collections.Immutable.ImmutableHashSet<EvMa.JobConsole.Monitoring.CorrelationId>!>
+EvMa.JobConsole.Monitoring.OperationUpdate.CorrelationIds.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.CurrentStageId.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.StageId?>
+EvMa.JobConsole.Monitoring.OperationUpdate.CurrentStageId.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.DefinitionVersion.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.OperationUpdate.DefinitionVersion.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Description.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.OperationUpdate.Description.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Error.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationErrorDescription?>
+EvMa.JobConsole.Monitoring.OperationUpdate.Error.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.ExternalIds.get -> EvMa.JobConsole.Monitoring.ValueUpdate<System.Collections.Immutable.ImmutableHashSet<EvMa.JobConsole.Monitoring.ExternalOperationId>!>
+EvMa.JobConsole.Monitoring.OperationUpdate.ExternalIds.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Groups.get -> EvMa.JobConsole.Monitoring.ValueUpdate<System.Collections.Immutable.ImmutableHashSet<string!>!>
+EvMa.JobConsole.Monitoring.OperationUpdate.Groups.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.IsFullSourceSnapshot.get -> bool
+EvMa.JobConsole.Monitoring.OperationUpdate.IsFullSourceSnapshot.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Message.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.OperationUpdate.Message.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Metadata.get -> System.Collections.Immutable.ImmutableDictionary<string!, EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.MetadataValue?>>?
+EvMa.JobConsole.Monitoring.OperationUpdate.Metadata.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Name.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.OperationUpdate.Name.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.OperationType.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.OperationUpdate.OperationType.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Parent.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationReference?>
+EvMa.JobConsole.Monitoring.OperationUpdate.Parent.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.PreviousOperationId.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationId?>
+EvMa.JobConsole.Monitoring.OperationUpdate.PreviousOperationId.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Progress.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressUpdate!>
+EvMa.JobConsole.Monitoring.OperationUpdate.Progress.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Reconfirm.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ObservationConfirmation!>
+EvMa.JobConsole.Monitoring.OperationUpdate.Reconfirm.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Result.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationResultDescription?>
+EvMa.JobConsole.Monitoring.OperationUpdate.Result.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Stages.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.StageUpdate!>
+EvMa.JobConsole.Monitoring.OperationUpdate.Stages.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.State.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationState>
+EvMa.JobConsole.Monitoring.OperationUpdate.State.init -> void
+EvMa.JobConsole.Monitoring.OperationUpdate.Timing.get -> EvMa.JobConsole.Monitoring.TimingUpdate?
+EvMa.JobConsole.Monitoring.OperationUpdate.Timing.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress
+EvMa.JobConsole.Monitoring.ProgressAddress.AttemptGeneration.get -> long?
+EvMa.JobConsole.Monitoring.ProgressAddress.AttemptGeneration.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.AttemptId.get -> EvMa.JobConsole.Monitoring.AttemptId?
+EvMa.JobConsole.Monitoring.ProgressAddress.AttemptId.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.IndicatorGeneration.get -> long
+EvMa.JobConsole.Monitoring.ProgressAddress.IndicatorGeneration.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.IndicatorId.get -> EvMa.JobConsole.Monitoring.ProgressIndicatorId
+EvMa.JobConsole.Monitoring.ProgressAddress.IndicatorId.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.Operation.get -> EvMa.JobConsole.Monitoring.OperationReference
+EvMa.JobConsole.Monitoring.ProgressAddress.Operation.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.StageGeneration.get -> long?
+EvMa.JobConsole.Monitoring.ProgressAddress.StageGeneration.init -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.StageId.get -> EvMa.JobConsole.Monitoring.StageId?
+EvMa.JobConsole.Monitoring.ProgressAddress.StageId.init -> void
+EvMa.JobConsole.Monitoring.ProgressAggregationDefinition
+EvMa.JobConsole.Monitoring.ProgressAggregationDefinition.Members.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressAggregationMember!>
+EvMa.JobConsole.Monitoring.ProgressAggregationDefinition.Members.init -> void
+EvMa.JobConsole.Monitoring.ProgressAggregationMember
+EvMa.JobConsole.Monitoring.ProgressAggregationMember.Address.get -> EvMa.JobConsole.Monitoring.ProgressAddress!
+EvMa.JobConsole.Monitoring.ProgressAggregationMember.Address.init -> void
+EvMa.JobConsole.Monitoring.ProgressAggregationMember.Weight.get -> double
+EvMa.JobConsole.Monitoring.ProgressAggregationMember.Weight.init -> void
+EvMa.JobConsole.Monitoring.ProgressEstimate
+EvMa.JobConsole.Monitoring.ProgressEstimate.EstimatedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Monitoring.ProgressEstimate.EstimatedAt.init -> void
+EvMa.JobConsole.Monitoring.ProgressEstimate.RatePerSecond.get -> double?
+EvMa.JobConsole.Monitoring.ProgressEstimate.RatePerSecond.init -> void
+EvMa.JobConsole.Monitoring.ProgressEstimate.Remaining.get -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.ProgressEstimate.Remaining.init -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorId
+EvMa.JobConsole.Monitoring.ProgressIndicatorId.ProgressIndicatorId() -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorId.Value.get -> string!
+EvMa.JobConsole.Monitoring.ProgressIndicatorId.Value.init -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Estimate.get -> EvMa.JobConsole.Monitoring.ProgressEstimate?
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Estimate.init -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Generation.get -> long
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Generation.init -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Id.get -> EvMa.JobConsole.Monitoring.ProgressIndicatorId
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Id.init -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.IsAggregated.get -> bool
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.IsAggregated.init -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Progress.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.ProgressValue!>!
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.Progress.init -> void
+EvMa.JobConsole.Monitoring.ProgressInputObservation
+EvMa.JobConsole.Monitoring.ProgressInputObservation.Address.get -> EvMa.JobConsole.Monitoring.ProgressAddress!
+EvMa.JobConsole.Monitoring.ProgressInputObservation.Address.init -> void
+EvMa.JobConsole.Monitoring.ProgressInputObservation.Observation.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.ProgressValue!>!
+EvMa.JobConsole.Monitoring.ProgressInputObservation.Observation.init -> void
+EvMa.JobConsole.Monitoring.ProgressKind
+EvMa.JobConsole.Monitoring.ProgressKind.Determinate = 1 -> EvMa.JobConsole.Monitoring.ProgressKind
+EvMa.JobConsole.Monitoring.ProgressKind.Indeterminate = 0 -> EvMa.JobConsole.Monitoring.ProgressKind
+EvMa.JobConsole.Monitoring.ProgressSample
+EvMa.JobConsole.Monitoring.ProgressSample.Timestamp.get -> System.DateTimeOffset
+EvMa.JobConsole.Monitoring.ProgressSample.Timestamp.init -> void
+EvMa.JobConsole.Monitoring.ProgressSample.Value.get -> EvMa.JobConsole.Monitoring.ProgressValue!
+EvMa.JobConsole.Monitoring.ProgressSample.Value.init -> void
+EvMa.JobConsole.Monitoring.ProgressUpdate
+EvMa.JobConsole.Monitoring.ProgressUpdate.Generation.get -> long?
+EvMa.JobConsole.Monitoring.ProgressUpdate.Generation.init -> void
+EvMa.JobConsole.Monitoring.ProgressUpdate.Id.get -> EvMa.JobConsole.Monitoring.ProgressIndicatorId
+EvMa.JobConsole.Monitoring.ProgressUpdate.Id.init -> void
+EvMa.JobConsole.Monitoring.ProgressUpdate.Remove.get -> bool
+EvMa.JobConsole.Monitoring.ProgressUpdate.Remove.init -> void
+EvMa.JobConsole.Monitoring.ProgressUpdate.Value.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.ProgressValue!>
+EvMa.JobConsole.Monitoring.ProgressUpdate.Value.init -> void
+EvMa.JobConsole.Monitoring.ProgressValue
+EvMa.JobConsole.Monitoring.ProgressValue.Completed.get -> double?
+EvMa.JobConsole.Monitoring.ProgressValue.Fraction.get -> double?
+EvMa.JobConsole.Monitoring.ProgressValue.Kind.get -> EvMa.JobConsole.Monitoring.ProgressKind
+EvMa.JobConsole.Monitoring.ProgressValue.ProgressValue(double? completed, double? total, string? unit = null) -> void
+EvMa.JobConsole.Monitoring.ProgressValue.Total.get -> double?
+EvMa.JobConsole.Monitoring.ProgressValue.Unit.get -> string?
+EvMa.JobConsole.Monitoring.RegistrySnapshot
+EvMa.JobConsole.Monitoring.RegistrySnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Monitoring.RegistrySnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Monitoring.RegistrySnapshot.Operations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.OperationSnapshot!>
+EvMa.JobConsole.Monitoring.RegistrySnapshot.Operations.init -> void
+EvMa.JobConsole.Monitoring.RegistrySnapshot.Revision.get -> long
+EvMa.JobConsole.Monitoring.RegistrySnapshot.Revision.init -> void
+EvMa.JobConsole.Monitoring.SourceAuthority
+EvMa.JobConsole.Monitoring.SourceAuthority.Scope.get -> EvMa.JobConsole.Monitoring.ObservationScope!
+EvMa.JobConsole.Monitoring.SourceAuthority.Scope.init -> void
+EvMa.JobConsole.Monitoring.SourceAuthority.SourceId.get -> EvMa.JobConsole.Monitoring.SourceId
+EvMa.JobConsole.Monitoring.SourceAuthority.SourceId.init -> void
+EvMa.JobConsole.Monitoring.SourceId
+EvMa.JobConsole.Monitoring.SourceId.SourceId() -> void
+EvMa.JobConsole.Monitoring.SourceId.Value.get -> string!
+EvMa.JobConsole.Monitoring.SourceId.Value.init -> void
+EvMa.JobConsole.Monitoring.SourceRegistration
+EvMa.JobConsole.Monitoring.SourceRegistration.Id.get -> EvMa.JobConsole.Monitoring.SourceId
+EvMa.JobConsole.Monitoring.SourceRegistration.Id.init -> void
+EvMa.JobConsole.Monitoring.SourceRegistration.StaleAfter.get -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.SourceRegistration.StaleAfter.init -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext
+EvMa.JobConsole.Monitoring.SourceUpdateContext.ObservedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Monitoring.SourceUpdateContext.ObservedAt.init -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext.RegistrationToken.get -> System.Guid
+EvMa.JobConsole.Monitoring.SourceUpdateContext.RegistrationToken.init -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext.Sequence.get -> long?
+EvMa.JobConsole.Monitoring.SourceUpdateContext.Sequence.init -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext.SourceEpoch.get -> System.Guid
+EvMa.JobConsole.Monitoring.SourceUpdateContext.SourceEpoch.init -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext.SourceId.get -> EvMa.JobConsole.Monitoring.SourceId
+EvMa.JobConsole.Monitoring.SourceUpdateContext.SourceId.init -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext.UpdateId.get -> string?
+EvMa.JobConsole.Monitoring.SourceUpdateContext.UpdateId.init -> void
+EvMa.JobConsole.Monitoring.StageId
+EvMa.JobConsole.Monitoring.StageId.StageId() -> void
+EvMa.JobConsole.Monitoring.StageId.Value.get -> string!
+EvMa.JobConsole.Monitoring.StageId.Value.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot
+EvMa.JobConsole.Monitoring.StageSnapshot.Generation.get -> long
+EvMa.JobConsole.Monitoring.StageSnapshot.Generation.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot.Id.get -> EvMa.JobConsole.Monitoring.StageId
+EvMa.JobConsole.Monitoring.StageSnapshot.Id.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot.Message.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.StageSnapshot.Message.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot.Name.get -> EvMa.JobConsole.Monitoring.ObservedValue<string?>!
+EvMa.JobConsole.Monitoring.StageSnapshot.Name.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot.Progress.get -> System.Collections.Immutable.ImmutableDictionary<EvMa.JobConsole.Monitoring.ProgressIndicatorId, EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot!>!
+EvMa.JobConsole.Monitoring.StageSnapshot.Progress.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot.State.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.OperationState>!
+EvMa.JobConsole.Monitoring.StageSnapshot.State.init -> void
+EvMa.JobConsole.Monitoring.StageSnapshot.Timing.get -> EvMa.JobConsole.Monitoring.TimingSnapshot!
+EvMa.JobConsole.Monitoring.StageSnapshot.Timing.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate
+EvMa.JobConsole.Monitoring.StageUpdate.BeginNewStage.get -> bool
+EvMa.JobConsole.Monitoring.StageUpdate.BeginNewStage.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Generation.get -> long?
+EvMa.JobConsole.Monitoring.StageUpdate.Generation.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Id.get -> EvMa.JobConsole.Monitoring.StageId
+EvMa.JobConsole.Monitoring.StageUpdate.Id.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Message.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.StageUpdate.Message.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Name.get -> EvMa.JobConsole.Monitoring.ValueUpdate<string?>
+EvMa.JobConsole.Monitoring.StageUpdate.Name.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Progress.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressUpdate!>
+EvMa.JobConsole.Monitoring.StageUpdate.Progress.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Remove.get -> bool
+EvMa.JobConsole.Monitoring.StageUpdate.Remove.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.State.get -> EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.OperationState>
+EvMa.JobConsole.Monitoring.StageUpdate.State.init -> void
+EvMa.JobConsole.Monitoring.StageUpdate.Timing.get -> EvMa.JobConsole.Monitoring.TimingUpdate?
+EvMa.JobConsole.Monitoring.StageUpdate.Timing.init -> void
+EvMa.JobConsole.Monitoring.TimingSnapshot
+EvMa.JobConsole.Monitoring.TimingSnapshot.Duration.get -> System.TimeSpan?
+EvMa.JobConsole.Monitoring.TimingSnapshot.Duration.init -> void
+EvMa.JobConsole.Monitoring.TimingSnapshot.EndedAt.get -> EvMa.JobConsole.Monitoring.ObservedValue<System.DateTimeOffset?>!
+EvMa.JobConsole.Monitoring.TimingSnapshot.EndedAt.init -> void
+EvMa.JobConsole.Monitoring.TimingSnapshot.StartedAt.get -> EvMa.JobConsole.Monitoring.ObservedValue<System.DateTimeOffset?>!
+EvMa.JobConsole.Monitoring.TimingSnapshot.StartedAt.init -> void
+EvMa.JobConsole.Monitoring.TimingUpdate
+EvMa.JobConsole.Monitoring.TimingUpdate.EndedAt.get -> EvMa.JobConsole.Monitoring.ValueUpdate<System.DateTimeOffset?>
+EvMa.JobConsole.Monitoring.TimingUpdate.EndedAt.init -> void
+EvMa.JobConsole.Monitoring.TimingUpdate.StartedAt.get -> EvMa.JobConsole.Monitoring.ValueUpdate<System.DateTimeOffset?>
+EvMa.JobConsole.Monitoring.TimingUpdate.StartedAt.init -> void
+EvMa.JobConsole.Monitoring.UpdateKind
+EvMa.JobConsole.Monitoring.UpdateKind.Clear = 2 -> EvMa.JobConsole.Monitoring.UpdateKind
+EvMa.JobConsole.Monitoring.UpdateKind.Set = 1 -> EvMa.JobConsole.Monitoring.UpdateKind
+EvMa.JobConsole.Monitoring.UpdateKind.Unchanged = 0 -> EvMa.JobConsole.Monitoring.UpdateKind
+EvMa.JobConsole.Monitoring.ValueUpdate<T>
+EvMa.JobConsole.Monitoring.ValueUpdate<T>.Kind.get -> EvMa.JobConsole.Monitoring.UpdateKind
+EvMa.JobConsole.Monitoring.ValueUpdate<T>.Value.get -> T?
+EvMa.JobConsole.Monitoring.ValueUpdate<T>.ValueUpdate() -> void
+EvMa.JobConsole.Monitoring.WeightedProgress
+EvMa.JobConsole.Monitoring.WeightedProgress.Address.get -> EvMa.JobConsole.Monitoring.ProgressAddress!
+EvMa.JobConsole.Monitoring.WeightedProgress.Address.init -> void
+EvMa.JobConsole.Monitoring.WeightedProgress.Observation.get -> EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.ProgressValue!>!
+EvMa.JobConsole.Monitoring.WeightedProgress.Observation.init -> void
+EvMa.JobConsole.Monitoring.WeightedProgress.Weight.get -> double
+EvMa.JobConsole.Monitoring.WeightedProgress.Weight.init -> void
+EvMa.JobConsole.Monitoring.WeightedProgressAggregationPolicy
+EvMa.JobConsole.Monitoring.WeightedProgressAggregationPolicy.WeightedProgressAggregationPolicy(bool ignoreIndeterminate = false) -> void
+static EvMa.JobConsole.Monitoring.AttemptState.Canceled.get -> EvMa.JobConsole.Monitoring.AttemptState
+static EvMa.JobConsole.Monitoring.AttemptState.Failed.get -> EvMa.JobConsole.Monitoring.AttemptState
+static EvMa.JobConsole.Monitoring.AttemptState.Pending.get -> EvMa.JobConsole.Monitoring.AttemptState
+static EvMa.JobConsole.Monitoring.AttemptState.Running.get -> EvMa.JobConsole.Monitoring.AttemptState
+static EvMa.JobConsole.Monitoring.AttemptState.Succeeded.get -> EvMa.JobConsole.Monitoring.AttemptState
+static EvMa.JobConsole.Monitoring.MetadataValue.Create<T>(T value, string! typeName, string! format, System.Func<T, System.Collections.Immutable.ImmutableArray<byte>>! encode) -> EvMa.JobConsole.Monitoring.MetadataValue!
+static EvMa.JobConsole.Monitoring.MonitoringProgressAddressExtensions.GetAttemptProgressAddress(this EvMa.JobConsole.Monitoring.OperationSnapshot! snapshot, EvMa.JobConsole.Monitoring.ProgressIndicatorId indicatorId) -> EvMa.JobConsole.Monitoring.ProgressAddress!
+static EvMa.JobConsole.Monitoring.MonitoringProgressAddressExtensions.GetProgressAddress(this EvMa.JobConsole.Monitoring.OperationSnapshot! snapshot, EvMa.JobConsole.Monitoring.ProgressIndicatorId indicatorId) -> EvMa.JobConsole.Monitoring.ProgressAddress!
+static EvMa.JobConsole.Monitoring.MonitoringProgressAddressExtensions.GetStageProgressAddress(this EvMa.JobConsole.Monitoring.OperationSnapshot! snapshot, EvMa.JobConsole.Monitoring.StageId stageId, EvMa.JobConsole.Monitoring.ProgressIndicatorId indicatorId) -> EvMa.JobConsole.Monitoring.ProgressAddress!
+static EvMa.JobConsole.Monitoring.MonitoringProgressExtensions.CreateProgress<T>(this EvMa.JobConsole.Monitoring.IOperationUpdates! updates, EvMa.JobConsole.Monitoring.OperationId operationId, System.Func<T, EvMa.JobConsole.Monitoring.OperationUpdate!>! map, System.Action<EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!>? onResult = null) -> EvMa.JobConsole.Monitoring.IMonitoringProgress<T>!
+static EvMa.JobConsole.Monitoring.MonitoringQueryExtensions.Query(this EvMa.JobConsole.Monitoring.RegistrySnapshot! snapshot, EvMa.JobConsole.Monitoring.OperationQuery! query) -> EvMa.JobConsole.Monitoring.OperationQueryResult!
+static EvMa.JobConsole.Monitoring.MonitoringReaderExtensions.Find(this EvMa.JobConsole.Monitoring.IOperationReader! reader, EvMa.JobConsole.Monitoring.OperationReference operation) -> EvMa.JobConsole.Monitoring.OperationSnapshot?
+static EvMa.JobConsole.Monitoring.MonitoringRegistrationExtensions.RegisterLocal(this EvMa.JobConsole.Monitoring.IOperationRegistration! registration, EvMa.JobConsole.Monitoring.OperationId operationId, EvMa.JobConsole.Monitoring.SourceId sourceId, System.Guid sourceEpoch, EvMa.JobConsole.Monitoring.OperationState initialState, string? name = null) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!
+static EvMa.JobConsole.Monitoring.MonitoringResult.Rejected(EvMa.JobConsole.Monitoring.MonitoringError! error) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+static EvMa.JobConsole.Monitoring.MonitoringResult.Success(bool hasChanged = false) -> EvMa.JobConsole.Monitoring.MonitoringResult!
+static EvMa.JobConsole.Monitoring.MonitoringResult<T>.Rejected(EvMa.JobConsole.Monitoring.MonitoringError! error) -> EvMa.JobConsole.Monitoring.MonitoringResult<T>!
+static EvMa.JobConsole.Monitoring.MonitoringResult<T>.Success(T value, bool hasChanged = false) -> EvMa.JobConsole.Monitoring.MonitoringResult<T>!
+static EvMa.JobConsole.Monitoring.MonitoringServiceCollectionExtensions.AddJobMonitoring(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, EvMa.JobConsole.Monitoring.MonitoringOptions? options = null, EvMa.JobConsole.Monitoring.MonitoringPolicies? policies = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static EvMa.JobConsole.Monitoring.MonitoringServiceCollectionExtensions.AddJobMonitoring<TRegistry>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static EvMa.JobConsole.Monitoring.MonitoringSubscriptionExtensions.Subscribe(this EvMa.JobConsole.Monitoring.IMonitoringSubscriptions! subscriptions, EvMa.JobConsole.Monitoring.OperationReference operation, EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions? options = null) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.IMonitoringSubscription!>!
+static EvMa.JobConsole.Monitoring.MonitoringSubscriptionExtensions.SubscribeAll(this EvMa.JobConsole.Monitoring.IMonitoringSubscriptions! subscriptions, EvMa.JobConsole.Monitoring.MonitoringSubscriptionOptions? options = null) -> EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.IMonitoringSubscription!>!
+static EvMa.JobConsole.Monitoring.MonitoringTaskExtensions.ObserveAsync(this EvMa.JobConsole.Monitoring.IOperationUpdates! updates, EvMa.JobConsole.Monitoring.OperationId operationId, System.Threading.Tasks.Task! task, System.Func<System.Threading.Tasks.Task!, EvMa.JobConsole.Monitoring.OperationUpdate!>! map, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!>!
+static EvMa.JobConsole.Monitoring.MonitoringTaskExtensions.ObserveAsync<T>(this EvMa.JobConsole.Monitoring.IOperationUpdates! updates, EvMa.JobConsole.Monitoring.OperationId operationId, System.Threading.Tasks.Task<T>! task, System.Func<System.Threading.Tasks.Task<T>!, EvMa.JobConsole.Monitoring.OperationUpdate!>! map, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Monitoring.MonitoringResult<EvMa.JobConsole.Monitoring.OperationSnapshot!>!>!
+static EvMa.JobConsole.Monitoring.ObservedValue<T>.Known(T value, EvMa.JobConsole.Monitoring.ObservationInfo! observation) -> EvMa.JobConsole.Monitoring.ObservedValue<T>!
+static EvMa.JobConsole.Monitoring.ObservedValue<T>.Unknown(EvMa.JobConsole.Monitoring.ObservationInfo! observation) -> EvMa.JobConsole.Monitoring.ObservedValue<T>!
+static EvMa.JobConsole.Monitoring.OperationState.Canceled.get -> EvMa.JobConsole.Monitoring.OperationState
+static EvMa.JobConsole.Monitoring.OperationState.Failed.get -> EvMa.JobConsole.Monitoring.OperationState
+static EvMa.JobConsole.Monitoring.OperationState.Paused.get -> EvMa.JobConsole.Monitoring.OperationState
+static EvMa.JobConsole.Monitoring.OperationState.Pending.get -> EvMa.JobConsole.Monitoring.OperationState
+static EvMa.JobConsole.Monitoring.OperationState.Running.get -> EvMa.JobConsole.Monitoring.OperationState
+static EvMa.JobConsole.Monitoring.OperationState.Succeeded.get -> EvMa.JobConsole.Monitoring.OperationState
+static EvMa.JobConsole.Monitoring.ProgressAddress.ForAttempt(EvMa.JobConsole.Monitoring.OperationReference operation, EvMa.JobConsole.Monitoring.AttemptId attemptId, long attemptGeneration, EvMa.JobConsole.Monitoring.ProgressIndicatorId indicatorId, long indicatorGeneration) -> EvMa.JobConsole.Monitoring.ProgressAddress!
+static EvMa.JobConsole.Monitoring.ProgressAddress.ForOperation(EvMa.JobConsole.Monitoring.OperationReference operation, EvMa.JobConsole.Monitoring.ProgressIndicatorId indicatorId, long indicatorGeneration) -> EvMa.JobConsole.Monitoring.ProgressAddress!
+static EvMa.JobConsole.Monitoring.ProgressAddress.ForStage(EvMa.JobConsole.Monitoring.OperationReference operation, EvMa.JobConsole.Monitoring.StageId stageId, long stageGeneration, EvMa.JobConsole.Monitoring.ProgressIndicatorId indicatorId, long indicatorGeneration) -> EvMa.JobConsole.Monitoring.ProgressAddress!
+static EvMa.JobConsole.Monitoring.ProgressValue.Determinate(double completed, double total, string? unit = null) -> EvMa.JobConsole.Monitoring.ProgressValue!
+static EvMa.JobConsole.Monitoring.ProgressValue.Indeterminate(string? unit = null) -> EvMa.JobConsole.Monitoring.ProgressValue!
+static EvMa.JobConsole.Monitoring.ValueUpdate<T>.Clear() -> EvMa.JobConsole.Monitoring.ValueUpdate<T>
+static EvMa.JobConsole.Monitoring.ValueUpdate<T>.Set(T value) -> EvMa.JobConsole.Monitoring.ValueUpdate<T>
+virtual EvMa.JobConsole.Monitoring.DefaultEtaEstimationPolicy.EstimateRemaining(EvMa.JobConsole.Monitoring.ProgressValue! progress, double? ratePerSecond) -> System.TimeSpan?
+virtual EvMa.JobConsole.Monitoring.DefaultNotificationPolicy.GetDelay(EvMa.JobConsole.Monitoring.MonitoringBatch! batch, System.TimeSpan minimumInterval, System.TimeSpan? elapsedSinceLastDelivery) -> System.TimeSpan
+virtual EvMa.JobConsole.Monitoring.DefaultProgressRegressionPolicy.CanRegress(EvMa.JobConsole.Monitoring.ProgressAddress! address, EvMa.JobConsole.Monitoring.ProgressValue! previous, EvMa.JobConsole.Monitoring.ProgressValue! next) -> bool
+virtual EvMa.JobConsole.Monitoring.DefaultRateEstimationPolicy.EstimateRate(System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressSample!> samples) -> double?
+virtual EvMa.JobConsole.Monitoring.DefaultRetentionPolicy.CanRemove(EvMa.JobConsole.Monitoring.OperationSnapshot! operation, System.DateTimeOffset now, System.TimeSpan? retentionPeriod, bool capacityPressure) -> bool
+virtual EvMa.JobConsole.Monitoring.DefaultStateTransitionPolicy.CanTransition(EvMa.JobConsole.Monitoring.OperationSnapshot! operation, EvMa.JobConsole.Monitoring.AttemptState? previous, EvMa.JobConsole.Monitoring.AttemptState next) -> bool
+virtual EvMa.JobConsole.Monitoring.DefaultStateTransitionPolicy.CanTransition(EvMa.JobConsole.Monitoring.OperationSnapshot! operation, EvMa.JobConsole.Monitoring.OperationState? previous, EvMa.JobConsole.Monitoring.OperationState next) -> bool
+virtual EvMa.JobConsole.Monitoring.DefaultStateTransitionPolicy.IsTerminal(EvMa.JobConsole.Monitoring.AttemptState state) -> bool
+virtual EvMa.JobConsole.Monitoring.DefaultStateTransitionPolicy.IsTerminal(EvMa.JobConsole.Monitoring.OperationState state) -> bool
+virtual EvMa.JobConsole.Monitoring.MonitoringRegistry.DisposeAsyncCore() -> System.Threading.Tasks.ValueTask
+virtual EvMa.JobConsole.Monitoring.WeightedProgressAggregationPolicy.Aggregate(EvMa.JobConsole.Monitoring.ProgressAddress! target, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.WeightedProgress!> members) -> EvMa.JobConsole.Monitoring.ProgressValue!
+EvMa.JobConsole.Monitoring.CorrelationId.CorrelationId(string! Value) -> void
+EvMa.JobConsole.Monitoring.AttemptId.AttemptId(string! Value) -> void
+EvMa.JobConsole.Monitoring.AttemptState.AttemptState(string! Value) -> void
+EvMa.JobConsole.Monitoring.ExternalOperationId.ExternalOperationId(EvMa.JobConsole.Monitoring.SourceId SourceId, string! Value) -> void
+EvMa.JobConsole.Monitoring.WeightedProgress.WeightedProgress(EvMa.JobConsole.Monitoring.ProgressAddress! Address, EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.ProgressValue!>! Observation, double Weight) -> void
+EvMa.JobConsole.Monitoring.MetadataValue.MetadataValue(string! TypeName, System.Collections.Immutable.ImmutableArray<byte> Payload, string! Format) -> void
+EvMa.JobConsole.Monitoring.MonitoringBatch.MonitoringBatch(EvMa.JobConsole.Monitoring.MonitoringBatchKind Kind, long Generation, long RegistryRevision, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.MonitoringChange!> Changes, string? Reason = null) -> void
+EvMa.JobConsole.Monitoring.MonitoringChange.MonitoringChange(EvMa.JobConsole.Monitoring.MonitoringChangeKind Kind, EvMa.JobConsole.Monitoring.OperationReference Operation, EvMa.JobConsole.Monitoring.OperationSnapshot? Snapshot) -> void
+EvMa.JobConsole.Monitoring.MonitoringError.MonitoringError(EvMa.JobConsole.Monitoring.MonitoringErrorCode Code, string! Message) -> void
+EvMa.JobConsole.Monitoring.ObservationConfirmation.ObservationConfirmation(EvMa.JobConsole.Monitoring.ObservationScope! Scope, long? AttemptGeneration = null, long? StageGeneration = null, long? IndicatorGeneration = null) -> void
+EvMa.JobConsole.Monitoring.ObservationScope.ObservationScope(EvMa.JobConsole.Monitoring.ObservationAspect Aspect, string? Key = null, EvMa.JobConsole.Monitoring.AttemptId? AttemptId = null, EvMa.JobConsole.Monitoring.StageId? StageId = null, EvMa.JobConsole.Monitoring.ProgressIndicatorId? IndicatorId = null) -> void
+EvMa.JobConsole.Monitoring.OperationId.OperationId(string! Value) -> void
+EvMa.JobConsole.Monitoring.OperationErrorDescription.OperationErrorDescription(string? Code, string? Message) -> void
+EvMa.JobConsole.Monitoring.OperationReference.OperationReference(EvMa.JobConsole.Monitoring.OperationId Id, System.Guid RegistrationToken) -> void
+EvMa.JobConsole.Monitoring.OperationQueryResult.OperationQueryResult(long RegistryRevision, int TotalCount, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.OperationSnapshot!> Operations) -> void
+EvMa.JobConsole.Monitoring.OperationRegistration.OperationRegistration(EvMa.JobConsole.Monitoring.OperationId Id, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.SourceAuthority!> Authorities, EvMa.JobConsole.Monitoring.OperationUpdate! InitialUpdate) -> void
+EvMa.JobConsole.Monitoring.OperationResultDescription.OperationResultDescription(string? Message, string? ExternalReference) -> void
+EvMa.JobConsole.Monitoring.OperationState.OperationState(string! Value) -> void
+EvMa.JobConsole.Monitoring.ProgressAggregationDefinition.ProgressAggregationDefinition(System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.ProgressAggregationMember!> Members) -> void
+EvMa.JobConsole.Monitoring.ProgressAggregationMember.ProgressAggregationMember(EvMa.JobConsole.Monitoring.ProgressAddress! Address, double Weight = 1) -> void
+EvMa.JobConsole.Monitoring.ProgressAddress.ProgressAddress(EvMa.JobConsole.Monitoring.OperationReference Operation, EvMa.JobConsole.Monitoring.ProgressIndicatorId IndicatorId, long IndicatorGeneration, EvMa.JobConsole.Monitoring.AttemptId? AttemptId = null, long? AttemptGeneration = null, EvMa.JobConsole.Monitoring.StageId? StageId = null, long? StageGeneration = null) -> void
+EvMa.JobConsole.Monitoring.ProgressEstimate.ProgressEstimate(double? RatePerSecond, System.TimeSpan? Remaining, System.DateTimeOffset EstimatedAt) -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorId.ProgressIndicatorId(string! Value) -> void
+EvMa.JobConsole.Monitoring.ProgressIndicatorSnapshot.ProgressIndicatorSnapshot(EvMa.JobConsole.Monitoring.ProgressIndicatorId Id, long Generation, EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.ProgressValue!>! Progress, EvMa.JobConsole.Monitoring.ProgressEstimate? Estimate, bool IsAggregated) -> void
+EvMa.JobConsole.Monitoring.ProgressInputObservation.ProgressInputObservation(EvMa.JobConsole.Monitoring.ProgressAddress! Address, EvMa.JobConsole.Monitoring.ObservedValue<EvMa.JobConsole.Monitoring.ProgressValue!>! Observation) -> void
+EvMa.JobConsole.Monitoring.ProgressSample.ProgressSample(EvMa.JobConsole.Monitoring.ProgressValue! Value, System.DateTimeOffset Timestamp) -> void
+EvMa.JobConsole.Monitoring.ProgressUpdate.ProgressUpdate(EvMa.JobConsole.Monitoring.ProgressIndicatorId Id, EvMa.JobConsole.Monitoring.ValueUpdate<EvMa.JobConsole.Monitoring.ProgressValue!> Value, long? Generation = null, bool Remove = false) -> void
+EvMa.JobConsole.Monitoring.SourceAuthority.SourceAuthority(EvMa.JobConsole.Monitoring.SourceId SourceId, EvMa.JobConsole.Monitoring.ObservationScope! Scope) -> void
+EvMa.JobConsole.Monitoring.RegistrySnapshot.RegistrySnapshot(long Revision, System.DateTimeOffset CapturedAt, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Monitoring.OperationSnapshot!> Operations) -> void
+EvMa.JobConsole.Monitoring.SourceId.SourceId(string! Value) -> void
+EvMa.JobConsole.Monitoring.StageId.StageId(string! Value) -> void
+EvMa.JobConsole.Monitoring.SourceRegistration.SourceRegistration(EvMa.JobConsole.Monitoring.SourceId Id, System.TimeSpan? StaleAfter = null) -> void
+EvMa.JobConsole.Monitoring.SourceUpdateContext.SourceUpdateContext(EvMa.JobConsole.Monitoring.SourceId SourceId, System.Guid SourceEpoch, System.Guid RegistrationToken, long? Sequence = null, string? UpdateId = null, System.DateTimeOffset? ObservedAt = null) -> void
+EvMa.JobConsole.Monitoring.TimingSnapshot.TimingSnapshot(EvMa.JobConsole.Monitoring.ObservedValue<System.DateTimeOffset?>! StartedAt, EvMa.JobConsole.Monitoring.ObservedValue<System.DateTimeOffset?>! EndedAt, System.TimeSpan? Duration) -> void
