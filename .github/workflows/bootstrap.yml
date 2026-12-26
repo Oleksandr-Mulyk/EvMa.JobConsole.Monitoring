@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
 
 concurrency:
   group: evma-library-${{ github.workflow }}-${{ github.ref }}
@@ -29,19 +30,63 @@ jobs:
         with:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+      - name: Resolve approved Issue role
+        id: task
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: 1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $event = Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          $issueNumber = 0
+          $role = 'none'
+          if ($env:GITHUB_EVENT_NAME -ceq 'pull_request') {
+            $repo = $event.repository.full_name
+            $branch = $event.pull_request.head.ref
+            $base = $event.pull_request.base.sha
+            if ($repo -cnotmatch '^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$' -or
+                $event.pull_request.head.repo.full_name -ine $repo -or
+                $event.pull_request.base.ref -cne 'main' -or
+                $base -cnotmatch '^[a-f0-9]{40,64}$' -or
+                $branch -cnotmatch '^task/([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$') {
+              throw 'Invalid task PR.'
+            }
+            $issueNumber = [int]$Matches[1]
+            function Read-Api([string] $Endpoint) {
+              $raw = @(& gh api --hostname github.com $Endpoint)
+              if ($LASTEXITCODE -ne 0) { throw 'GitHub API request failed.' }
+              return (($raw -join "`n") | ConvertFrom-Json)
+            }
+            $scopeData = Read-Api "repos/$repo/contents/.ci/ScopePolicy.ps1?ref=$base"
+            if ($scopeData.type -cne 'file' -or $scopeData.encoding -cne 'base64') { throw 'Invalid base scope policy.' }
+            # Only execute the accepted base policy while the read token is present.
+            $scopeSource = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($scopeData.content))
+            . ([ScriptBlock]::Create($scopeSource))
+            $data = Read-Api "repos/$repo/contents/.ci/owner.json?ref=$base"
+            if ($data.type -cne 'file' -or $data.encoding -cne 'base64') { throw 'Invalid Owner policy.' }
+            $policy = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($data.content)) | ConvertFrom-Json
+            $owner = $policy.ownerLogin
+            if ([string]::IsNullOrWhiteSpace($owner)) {
+              $repository = Read-Api "repos/$repo"
+              if ($repository.owner.type -ne 'User') { throw 'Organization requires configured ownerLogin.' }
+              $owner = $repository.owner.login
+            }
+            $issue = Read-Api "repos/$repo/issues/$issueNumber"
+            if ($owner -cnotmatch '^[A-Za-z0-9][A-Za-z0-9-]{0,38}$' -or
+                $issue.state -cne 'open' -or $null -ne $issue.PSObject.Properties['pull_request'] -or
+                $issue.user.login -ine $owner) { throw 'Expected an open Product Owner Issue.' }
+            $role = (ConvertFrom-EvMaIssueScope $issue.body).role
+          }
+          "issue=$issueNumber" >> $env:GITHUB_OUTPUT
+          "role=$role" >> $env:GITHUB_OUTPUT
       - name: Restore, build, formatting, native xUnit gates
         shell: pwsh
         env:
-          TASK_BRANCH: ${{ github.head_ref }}
+          TASK_ISSUE: ${{ steps.task.outputs.issue }}
+          TASK_ROLE: ${{ steps.task.outputs.role }}
         run: |
-          $issue = 0
-          if ($env:TASK_BRANCH) {
-            if ($env:TASK_BRANCH -cnotmatch '^task/([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$') {
-              throw 'Invalid task branch.'
-            }
-            $issue = [int]$Matches[1]
-          }
-          ./.ci/Run-Checks.ps1 -RequireIssue $issue
+          ./.ci/Run-Checks.ps1 -RequireIssue ([int]$env:TASK_ISSUE) -TaskRole $env:TASK_ROLE
       - name: Preserve native test results
         if: always()
         uses: actions/upload-artifact@v4

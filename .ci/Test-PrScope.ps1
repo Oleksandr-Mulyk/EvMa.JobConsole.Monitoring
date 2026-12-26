@@ -95,6 +95,14 @@ try {
         }
     }
     Assert-EvMaChangedPaths $scope $paths
+    if ($paths -ccontains 'src/.evma-xml-documentation-pending.md') {
+        $phase = @($files | Where-Object { $_.filename -ceq 'src/.evma-xml-documentation-pending.md' })
+        if ($phase.Count -ne 1 -or
+            ($scope.role -ceq 'documentation' -and $phase[0].status -cne 'removed') -or
+            ($scope.role -ceq 'infrastructure' -and $phase[0].status -cne 'added')) {
+            throw 'Invalid XML documentation phase transition.'
+        }
+    }
     $headCommit = Invoke-Api @("repos/$repo/git/commits/$head")
     $treeSha = $headCommit.tree.sha
     if ($treeSha -cnotmatch '^[a-f0-9]{40,64}$') { throw 'Invalid head tree identifier.' }
@@ -109,6 +117,24 @@ try {
         if ($mode -cne '100644' -and -not ($scope.role -eq 'infrastructure' -and $mode -ceq '160000')) {
             throw "Unsupported changed file mode: $($file.filename)"
         }
+    }
+    $approval = Get-EvMaSamplesFrameworkApproval $scope
+    if ($null -ne $approval -and $paths -ccontains $approval.path) {
+        function Read-SamplesApprovalText([string] $Path,[string] $Commit) {
+            $data = Invoke-Api @("repos/$repo/contents/${Path}?ref=$Commit")
+            if ($data.type -cne 'file' -or $data.encoding -cne 'base64' -or $data.size -gt 1048576) {
+                throw 'Unexpected Samples approval content response.'
+            }
+            return [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($data.content))
+        }
+        $entry = @($files | Where-Object { $_.filename -ceq $approval.path })
+        if ($entry.Count -ne 1 -or $entry[0].status -cne 'modified') {
+            throw 'Approved Samples project must already exist and may only be modified.'
+        }
+        $manifest = (Read-SamplesApprovalText '.evma/manifest.json' $base) | ConvertFrom-Json
+        $before = Read-SamplesApprovalText $approval.path $base
+        $after = Read-SamplesApprovalText $approval.path $head
+        Assert-EvMaSamplesFrameworkChange $scope $manifest.name $before $after
     }
     if ($paths -ccontains '.ci/pending-tests.json') {
         $before = Read-RegistryAtCommit $base
