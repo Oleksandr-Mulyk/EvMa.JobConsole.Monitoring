@@ -29,6 +29,10 @@ public class MonitoringRegistry : IMonitoringRegistry
         ImmutableArray<SourceAuthority> authorities) => throw new NotImplementedException();
     public ValueTask<MonitoringResult<OperationSnapshot>> ResynchronizeAsync(OperationReference operation,
         IMonitoringSource source, CancellationToken cancellationToken = default) => throw new NotImplementedException();
-    public ValueTask DisposeAsync() => throw new NotImplementedException();
+    public async ValueTask DisposeAsync()
+    {
+        await DisposeAsyncCore().ConfigureAwait(false);
+        GC.SuppressFinalize(this);
+    }
     protected virtual ValueTask DisposeAsyncCore() => throw new NotImplementedException();
 }

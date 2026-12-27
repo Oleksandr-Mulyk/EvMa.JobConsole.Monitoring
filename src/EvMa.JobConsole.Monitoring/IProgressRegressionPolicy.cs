@@ -2,5 +2,5 @@ namespace EvMa.JobConsole.Monitoring;
 
 public interface IProgressRegressionPolicy
 {
-    bool CanRegress(ProgressAddress address, ProgressValue previous, ProgressValue next);
+    bool CanRegress(ProgressAddress address, ProgressValue previous, ProgressValue nextValue);
 }

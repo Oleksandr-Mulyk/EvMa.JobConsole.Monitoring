@@ -10,8 +10,8 @@ public record MonitoringOptions
     public int SubscriptionBufferCapacity { get; init; } = 256;
     public int DeduplicationCapacityPerSourceOperation { get; init; } = 128;
     public int RateSampleCapacity { get; init; } = 16;
-    public TimeSpan? CompletedOperationRetention { get; init; } = null;
-    public TimeSpan? DefaultStaleAfter { get; init; } = null;
+    public TimeSpan? CompletedOperationRetention { get; init; }
+    public TimeSpan? DefaultStaleAfter { get; init; }
     public TimeSpan MaintenanceInterval { get; init; } = TimeSpan.FromSeconds(1);
     public TimeSpan MinimumNotificationInterval { get; init; } = TimeSpan.Zero;
 }
